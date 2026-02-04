@@ -1,0 +1,12 @@
+# @package _global_
+
+defaults:
+  - config
+
+# Override for quick testing
+training:
+  n_episodes: 100
+  eval_freq: 50
+
+logging:
+  use_wandb: false

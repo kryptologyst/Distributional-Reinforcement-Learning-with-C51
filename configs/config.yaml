@@ -1,0 +1,53 @@
+# @package _global_
+
+defaults:
+  - _self_
+  - override /hydra/launcher: basic
+  - override /hydra/sweeper: basic
+
+# Experiment configuration
+experiment_name: "c51_distributional_rl"
+seed: 42
+device: "auto"
+
+# Environment configuration
+env:
+  name: "CartPole-v1"
+  max_episode_steps: 500
+
+# Model configuration
+model:
+  n_atoms: 51
+  v_min: -10.0
+  v_max: 10.0
+  hidden_size: 128
+
+# Training configuration
+training:
+  n_episodes: 2000
+  learning_rate: 1e-4
+  gamma: 0.99
+  buffer_size: 100000
+  batch_size: 32
+  target_update_freq: 1000
+  
+  # Exploration
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  epsilon_decay: 10000
+  
+  # Evaluation
+  eval_freq: 1000
+  n_eval_episodes: 10
+
+# Logging configuration
+logging:
+  use_wandb: false
+  log_dir: "logs"
+  save_freq: 1000
+
+# Paths
+paths:
+  checkpoint_dir: "checkpoints"
+  asset_dir: "assets"
+  data_dir: "data"
